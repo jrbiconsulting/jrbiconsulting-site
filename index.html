@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="JRBI Consulting — Business Intelligence and data visualization by Javier R. Martin. Power BI, Tableau and SAP Analytics Cloud dashboards, data storytelling, training and mentoring, based in Mississauga, Ontario, Canada."
+    />
+    <link rel="icon" href="data:," />
+    <title>JRBI Consulting — Business Intelligence &amp; Data Visualization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fbfcfd;
+        --surface: #ffffff;
+        --surface-2: #eef3f5;
+        --ink: #14212e;
+        --muted: #52616e;
+        --line: #d9e2e8;
+        --navy: #102a43;
+        --navy-ink: #eef4f8;
+        --navy-muted: #b9c9d6;
+        --accent: #0e7c7b;
+        --accent-ink: #ffffff;
+        --accent-soft: #e2f1f0;
+        --amber: #b97d1e;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b131b;
+          --surface: #111d28;
+          --surface-2: #162635;
+          --ink: #e8eef2;
+          --muted: #a3b2bf;
+          --line: #24384a;
+          --navy: #0e2236;
+          --navy-ink: #eef4f8;
+          --navy-muted: #b9c9d6;
+          --accent: #2ba8a6;
+          --accent-ink: #06201f;
+          --accent-soft: #123331;
+          --amber: #d9a441;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .header-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px;
+      }
+      .brand {
+        display: flex; align-items: center; gap: 12px;
+        text-decoration: none; color: var(--ink); min-height: 40px;
+      }
+      .brand-mark {
+        width: 38px; height: 38px; border-radius: 9px; flex: none;
+        background: var(--navy); color: var(--navy-ink);
+        display: flex; align-items: flex-end; justify-content: center;
+        gap: 3px; padding-bottom: 9px;
+      }
+      .brand-mark i { display: block; width: 5px; border-radius: 2px; background: var(--navy-ink); }
+      .brand-mark i:nth-child(1) { height: 9px; opacity: .55; }
+      .brand-mark i:nth-child(2) { height: 15px; opacity: .8; }
+      .brand-mark i:nth-child(3) { height: 21px; background: #35b5b2; }
+      .brand-name { font-weight: 800; letter-spacing: .01em; font-size: 1.06rem; line-height: 1.15; }
+      .brand-name small {
+        display: block; font-weight: 500; font-size: .72rem;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      }
+      nav.site { display: flex; flex-wrap: wrap; gap: 2px 6px; }
+      nav.site a {
+        color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem;
+        padding: 9px 10px; border-radius: 8px; min-height: 40px;
+        display: inline-flex; align-items: center;
+      }
+      nav.site a:hover, nav.site a:focus-visible { color: var(--ink); background: var(--surface-2); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 64px 0 56px; }
+      .hero-grid {
+        display: grid; grid-template-columns: 1.08fr .92fr;
+        gap: 48px; align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(2.15rem, 5.2vw, 3.4rem);
+        line-height: 1.08; letter-spacing: -.02em; font-weight: 800;
+        margin: 0 0 20px;
+      }
+      .hero h1 .amp { color: var(--accent); }
+      .hero .lede { font-size: 1.16rem; color: var(--muted); margin: 0 0 14px; max-width: 34em; }
+      .hero .lede strong { color: var(--ink); font-weight: 600; }
+      .hero .who { margin: 0 0 30px; color: var(--muted); max-width: 34em; }
+      .hero .who strong { color: var(--ink); font-weight: 600; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 48px; padding: 12px 22px; border-radius: 10px;
+        font-weight: 600; font-size: 1rem; text-decoration: none;
+        border: 1px solid transparent; transition: background .15s ease, border-color .15s ease;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); }
+      .btn-primary:hover, .btn-primary:focus-visible { background: var(--navy); color: var(--navy-ink); }
+      .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+      .btn-ghost:hover, .btn-ghost:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+      /* Abstract dashboard panel (decorative) */
+      .panel {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px 22px 22px;
+        box-shadow: 0 18px 40px rgba(16, 42, 67, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        .panel { box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+      }
+      .panel-head {
+        display: flex; align-items: center; justify-content: space-between;
+        padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px;
+      }
+      .panel-dots { display: flex; gap: 6px; }
+      .panel-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
+      .panel-dots i:last-child { background: var(--accent); }
+      .panel-title {
+        font-family: "IBM Plex Mono", monospace; font-size: .72rem;
+        letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+      }
+      .panel-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+      .step {
+        background: var(--surface-2); border-radius: 10px; padding: 12px 12px 10px;
+      }
+      .step .n {
+        font-family: "IBM Plex Mono", monospace; font-size: .7rem;
+        color: var(--accent); display: block; margin-bottom: 3px;
+      }
+      .step .t { font-weight: 700; font-size: .92rem; line-height: 1.25; display: block; }
+      .panel-chart { display: block; width: 100%; height: auto; }
+      .panel-foot {
+        margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
+        font-size: .92rem; color: var(--muted);
+      }
+      .panel-foot strong { color: var(--ink); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 56px 0; }
+      section + section { border-top: 1px solid var(--line); }
+      .section-head { max-width: 42em; margin-bottom: 36px; }
+      .section-head h2 {
+        font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.15;
+        letter-spacing: -.015em; font-weight: 800; margin: 0 0 12px;
+      }
+      .section-head p { color: var(--muted); margin: 0; font-size: 1.05rem; }
+
+      /* Platforms band */
+      .platforms {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; background: var(--surface); margin-bottom: 44px;
+      }
+      .platform { padding: 24px 26px; }
+      .platform + .platform { border-left: 1px solid var(--line); }
+      .platform h3 { margin: 0 0 6px; font-size: 1.18rem; font-weight: 700; letter-spacing: -.01em; }
+      .platform p { margin: 0; color: var(--muted); font-size: .97rem; }
+      .badge {
+        display: inline-block; margin-top: 12px; padding: 4px 10px;
+        background: var(--accent-soft); color: var(--accent);
+        border-radius: 999px; font-size: .8rem; font-weight: 600;
+      }
+
+      /* Service rows */
+      .rows { border-top: 1px solid var(--line); }
+      .row {
+        display: grid; grid-template-columns: 72px 1fr 1.4fr; gap: 24px;
+        padding: 28px 0; border-bottom: 1px solid var(--line); align-items: start;
+      }
+      .row .num {
+        font-family: "IBM Plex Mono", monospace; color: var(--accent);
+        font-size: .95rem; padding-top: 4px;
+      }
+      .row h3 { margin: 0; font-size: 1.22rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+      .row p { margin: 0; color: var(--muted); }
+
+      /* About */
+      .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+      .about-grid h2 {
+        font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.18;
+        letter-spacing: -.015em; font-weight: 800; margin: 0;
+      }
+      .about-body p { color: var(--muted); margin: 0 0 16px; font-size: 1.05rem; }
+      .about-body p strong { color: var(--ink); font-weight: 600; }
+      .about-body p:last-child { margin-bottom: 0; }
+      .principle {
+        margin-top: 28px; padding: 20px 22px; border-radius: var(--radius);
+        background: var(--surface-2); font-size: 1.08rem; font-weight: 600; line-height: 1.45;
+      }
+      .principle span { color: var(--accent); }
+
+      /* Academy */
+      .academy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .academy-card {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        background: var(--surface); padding: 26px;
+      }
+      .academy-card .kind {
+        font-family: "IBM Plex Mono", monospace; font-size: .72rem;
+        letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+        display: block; margin-bottom: 10px;
+      }
+      .academy-card h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
+      .academy-card p { margin: 0 0 16px; color: var(--muted); }
+      .academy-card a.card-link {
+        font-weight: 600; text-decoration: none; display: inline-flex;
+        align-items: center; min-height: 40px; padding: 6px 2px;
+      }
+      .academy-card a.card-link:hover, .academy-card a.card-link:focus-visible { text-decoration: underline; }
+
+      /* Apps */
+      .app-panel {
+        background: var(--navy); color: var(--navy-ink);
+        border-radius: var(--radius); padding: 36px;
+        display: grid; grid-template-columns: 1.3fr .7fr; gap: 36px; align-items: center;
+      }
+      .app-panel .kind {
+        font-family: "IBM Plex Mono", monospace; font-size: .72rem;
+        letter-spacing: .12em; text-transform: uppercase; color: #35b5b2;
+        display: block; margin-bottom: 10px;
+      }
+      .app-panel h3 { margin: 0 0 10px; font-size: 1.7rem; font-weight: 800; letter-spacing: -.015em; }
+      .app-panel p { margin: 0; color: var(--navy-muted); max-width: 36em; }
+      .app-status { justify-self: end; text-align: right; }
+      .status-pill {
+        display: inline-block; padding: 7px 14px; border-radius: 999px;
+        border: 1px solid rgba(53, 181, 178, .55); color: #7fd8d5;
+        font-size: .88rem; font-weight: 600; line-height: 1.35;
+      }
+      .app-status p { margin-top: 14px; font-size: .93rem; }
+      .apps-note { margin: 20px 2px 0; color: var(--muted); }
+
+      /* Contact */
+      .contact { text-align: left; }
+      .contact h2 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.12;
+        letter-spacing: -.02em; font-weight: 800; margin: 0 0 14px; max-width: 20em;
+      }
+      .contact > p { color: var(--muted); margin: 0 0 30px; max-width: 38em; font-size: 1.05rem; }
+      .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      /* Footer */
+      footer.site { border-top: 1px solid var(--line); padding: 28px 0 36px; }
+      .footer-inner {
+        display: flex; flex-wrap: wrap; gap: 8px 28px;
+        justify-content: space-between; color: var(--muted); font-size: .93rem;
+      }
+      .footer-inner a {
+        color: var(--muted); text-decoration: none;
+        display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px;
+      }
+      .footer-inner a:hover, .footer-inner a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 860px) {
+        .hero { padding: 44px 0 44px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+        section { padding: 44px 0; }
+        .platforms { grid-template-columns: 1fr; }
+        .platform + .platform { border-left: none; border-top: 1px solid var(--line); }
+        .row { grid-template-columns: 44px 1fr; }
+        .row p { grid-column: 2; }
+        .about-grid { grid-template-columns: 1fr; gap: 24px; }
+        .academy-grid { grid-template-columns: 1fr; }
+        .app-panel { grid-template-columns: 1fr; padding: 28px 24px; gap: 22px; }
+        .app-status { justify-self: start; text-align: left; }
+      }
+      @media (max-width: 480px) {
+        body { font-size: 16px; }
+        .wrap { padding: 0 18px; }
+        .panel-steps { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+        .step { padding: 10px; }
+        .step .t { font-size: .85rem; }
+        .cta-row .btn, .contact-links .btn { flex: 1 1 auto; justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="JRBI Consulting — home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-name">JRBI Consulting<small>Business Intelligence</small></span>
+        </a>
+        <nav class="site" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#academy">JR BI Academy</a>
+          <a href="#apps">Apps</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1>Business Intelligence <span class="amp">&amp;</span> Data Visualization</h1>
+            <p class="lede">
+              Dashboards that <strong>answer business questions</strong> — not just charts.
+              Clear, honest reporting that helps people decide what to do next.
+            </p>
+            <p class="who">
+              <strong>Javier R. Martin</strong>, Computer Science Engineer and BI Specialist,
+              based in the Toronto area — Mississauga, Ontario, Canada.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="mailto:jrbiconsulting@outlook.com">Get in touch</a>
+              <a class="btn btn-ghost" href="#services">See services</a>
+            </div>
+          </div>
+
+          <div class="panel" aria-hidden="true">
+            <div class="panel-head">
+              <span class="panel-dots"><i></i><i></i><i></i></span>
+              <span class="panel-title">From data to decision</span>
+            </div>
+            <div class="panel-steps">
+              <div class="step"><span class="n">01</span><span class="t">Question</span></div>
+              <div class="step"><span class="n">02</span><span class="t">Evidence</span></div>
+              <div class="step"><span class="n">03</span><span class="t">Decision</span></div>
+            </div>
+            <svg class="panel-chart" viewBox="0 0 420 150" role="presentation" focusable="false">
+              <line x1="0" y1="38" x2="420" y2="38" stroke="var(--line)" stroke-width="1" />
+              <line x1="0" y1="76" x2="420" y2="76" stroke="var(--line)" stroke-width="1" />
+              <line x1="0" y1="114" x2="420" y2="114" stroke="var(--line)" stroke-width="1" />
+              <rect x="18" y="88" width="34" height="52" rx="4" fill="var(--surface-2)" />
+              <rect x="72" y="72" width="34" height="68" rx="4" fill="var(--surface-2)" />
+              <rect x="126" y="80" width="34" height="60" rx="4" fill="var(--surface-2)" />
+              <rect x="180" y="54" width="34" height="86" rx="4" fill="var(--surface-2)" />
+              <rect x="234" y="62" width="34" height="78" rx="4" fill="var(--surface-2)" />
+              <rect x="288" y="36" width="34" height="104" rx="4" fill="var(--accent)" opacity=".45" />
+              <rect x="342" y="20" width="34" height="120" rx="4" fill="var(--accent)" />
+              <polyline
+                points="35,84 89,68 143,76 197,50 251,58 305,32 359,16"
+                fill="none" stroke="var(--amber)" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round"
+              />
+              <circle cx="359" cy="16" r="4.5" fill="var(--amber)" />
+              <line x1="0" y1="140" x2="420" y2="140" stroke="var(--line)" stroke-width="1.5" />
+            </svg>
+            <p class="panel-foot">
+              <strong>Start with the question, not the chart.</strong>
+              Every dashboard begins with the decision it has to support.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <section id="services">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Services</h2>
+            <p>
+              End-to-end business intelligence on the platforms teams already use —
+              from the first business question to a dashboard people actually open.
+            </p>
+          </div>
+
+          <div class="platforms">
+            <div class="platform">
+              <h3>Power BI</h3>
+              <p>Reports and dashboards for Microsoft-centred teams, built for clarity and everyday use.</p>
+            </div>
+            <div class="platform">
+              <h3>Tableau</h3>
+              <p>Visual analysis and storytelling that turns exploration into shared understanding.</p>
+            </div>
+            <div class="platform">
+              <h3>SAP Analytics Cloud</h3>
+              <p>Planning-ready analytics and dashboards in the SAP ecosystem.</p>
+              <span class="badge">Certified in SAP Analytics Cloud</span>
+            </div>
+          </div>
+
+          <div class="rows">
+            <div class="row">
+              <span class="num">01</span>
+              <h3>Dashboard design</h3>
+              <p>
+                Dashboards designed around the questions your business asks every week —
+                the right measures, honest scales, and layouts that make the important
+                thing obvious at a glance.
+              </p>
+            </div>
+            <div class="row">
+              <span class="num">02</span>
+              <h3>Data storytelling</h3>
+              <p>
+                A dashboard is not a report. Findings are framed as a story — what changed,
+                why it matters, and what to do about it — so stakeholders leave with a
+                decision, not just a screenshot.
+              </p>
+            </div>
+            <div class="row">
+              <span class="num">03</span>
+              <h3>Training &amp; mentoring</h3>
+              <p>
+                Practical BI training and one-to-one mentoring for analysts and teams who
+                want to build better dashboards themselves — on Power BI, Tableau or
+                SAP Analytics Cloud.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about">
+        <div class="wrap about-grid">
+          <h2>A one-person practice, by design.</h2>
+          <div class="about-body">
+            <p>
+              JRBI Consulting is the independent practice of <strong>Javier R. Martin</strong>,
+              a Computer Science Engineer and Business Intelligence Specialist based in
+              Mississauga, in the Toronto area of Ontario, Canada.
+            </p>
+            <p>
+              Working one-to-one means you always deal directly with the person designing
+              your dashboards — no hand-offs, no account layers. The specialism is simple:
+              dashboards that answer business questions, not just charts that look busy.
+            </p>
+            <p>
+              Alongside client work, Javier teaches and shares what he learns through
+              JR BI Academy and develops mobile apps under the JRBI Consulting name.
+            </p>
+            <p class="principle">
+              “Start with the question, <span>not the chart.</span>”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Academy -->
+      <section id="academy">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>JR BI Academy</h2>
+            <p>
+              Short, practical lessons on dashboards and data visualization —
+              the same principles behind the client work, shared in public.
+            </p>
+          </div>
+          <div class="academy-grid">
+            <div class="academy-card">
+              <span class="kind">Instagram</span>
+              <h3>@jrbiacademy</h3>
+              <p>
+                Regular posts and stories on dashboard design, chart choice and
+                data storytelling across Power BI, Tableau and SAP Analytics Cloud.
+              </p>
+              <a class="card-link" href="https://www.instagram.com/jrbiacademy/" target="_blank" rel="noopener">
+                Follow JR BI Academy on Instagram →
+              </a>
+            </div>
+            <div class="academy-card">
+              <span class="kind">Udemy course</span>
+              <h3>SAP Lumira Discovery</h3>
+              <p>
+                A hands-on Udemy course on SAP Lumira Discovery, for analysts getting
+                started with SAP's self-service visualization tools.
+              </p>
+              <a class="card-link" href="mailto:jrbiconsulting@outlook.com?subject=Udemy%20course%20—%20SAP%20Lumira%20Discovery">
+                Ask about the course →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Apps -->
+      <section id="apps">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Apps</h2>
+            <p>JRBI Consulting also develops mobile apps.</p>
+          </div>
+          <div class="app-panel">
+            <div>
+              <span class="kind">First app</span>
+              <h3>Secrets of Leonida</h3>
+              <p>
+                An unofficial fan guide to the secrets and easter eggs of GTA&nbsp;VI —
+                searchable, mapped, and available in English and Spanish. Secrets of
+                Leonida is not affiliated with Rockstar Games or Take-Two Interactive.
+              </p>
+            </div>
+            <div class="app-status">
+              <span class="status-pill">Closed testing on Google Play</span>
+              <p>Public release to follow.</p>
+            </div>
+          </div>
+          <div class="app-panel">
+            <div>
+              <span class="kind">Second app</span>
+              <h3>Libranta</h3>
+              <p>
+                Your personal library, in your pocket — catalogue the books you own,
+                track what you have read and what is next, and check in seconds whether
+                a book is already on your shelf. Multilanguage, with ISBN scanning and
+                import from spreadsheets. <a href="https://librantabooks.com">librantabooks.com</a>
+              </p>
+            </div>
+            <div class="app-status">
+              <span class="status-pill">Closed testing on Google Play</span>
+              <p>Public release to follow.</p>
+            </div>
+          </div>
+          <p class="apps-note">Further apps will be announced here as they are released.</p>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <h2>Have a dashboard that isn't answering the question?</h2>
+          <p>
+            For consulting, training or mentoring enquiries — or anything about the
+            apps — write to Javier directly. Every message is read by the person
+            who would do the work.
+          </p>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="mailto:jrbiconsulting@outlook.com">jrbiconsulting@outlook.com</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/jrbiacademy/" target="_blank" rel="noopener">
+              Instagram · @jrbiacademy
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap footer-inner">
+        <span>© <span id="year">2026</span> JRBI Consulting · Mississauga, Ontario, Canada</span>
+        <span>
+          <a href="mailto:jrbiconsulting@outlook.com">jrbiconsulting@outlook.com</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.instagram.com/jrbiacademy/" target="_blank" rel="noopener">@jrbiacademy</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
